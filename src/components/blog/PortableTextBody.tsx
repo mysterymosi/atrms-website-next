@@ -1,9 +1,11 @@
 import { PortableText, type PortableTextComponents } from 'next-sanity'
 
+import { Button } from '@/components/Button'
 import { SanityImage } from '@/components/blog/SanityImage'
 import type { BLOG_POST_QUERY_RESULT } from '../../../sanity.types'
 
 type Body = NonNullable<NonNullable<BLOG_POST_QUERY_RESULT>['body']>
+type BodyButton = Extract<Body[number], { _type: 'button' }>
 type BodyImage = Extract<Body[number], { _type: 'image' }>
 
 const components: PortableTextComponents = {
@@ -70,6 +72,17 @@ const components: PortableTextComponents = {
     },
   },
   types: {
+    button: ({ value }: { value: BodyButton }) => {
+      const label = value.label?.trim()
+      const href = value.href?.trim()
+      if (!label || !href) return null
+
+      return (
+        <Button href={href} className="mt-6">
+          {label}
+        </Button>
+      )
+    },
     image: ({ value }: { value: BodyImage }) => {
       const dims = value.asset?.metadata?.dimensions
       const width = 1200

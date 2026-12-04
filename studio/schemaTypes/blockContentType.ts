@@ -1,3 +1,4 @@
+import {ComponentIcon} from '@sanity/icons/Component'
 import {ImageIcon} from '@sanity/icons/Image'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
@@ -63,6 +64,33 @@ export const blockContentType = defineType({
           type: 'string',
         }),
       ],
+    }),
+    defineArrayMember({
+      name: 'button',
+      title: 'Button',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'label',
+          title: 'Label',
+          type: 'string',
+          validation: (rule) => rule.required().regex(/\S/, {name: 'non-blank label'}),
+        }),
+        defineField({
+          name: 'href',
+          title: 'URL',
+          type: 'url',
+          validation: (rule) =>
+            rule.required().uri({
+              allowRelative: true,
+              scheme: ['http', 'https', 'mailto', 'tel'],
+            }),
+        }),
+      ],
+      preview: {
+        select: {title: 'label', subtitle: 'href'},
+      },
     }),
   ],
 })

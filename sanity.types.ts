@@ -51,6 +51,12 @@ export type BlockContent = Array<
       _type: 'image'
       _key: string
     }
+  | {
+      label: string
+      href: string
+      _type: 'button'
+      _key: string
+    }
 >
 
 export type AuthorReference = {
@@ -349,6 +355,12 @@ export type BLOG_POST_QUERY_RESULT = {
         }>
         level?: number
         _type: 'block'
+        _key: string
+      }
+    | {
+        label: string
+        href: string
+        _type: 'button'
         _key: string
       }
     | {
