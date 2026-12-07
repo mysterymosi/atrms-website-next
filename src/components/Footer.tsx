@@ -63,13 +63,13 @@ export function Footer() {
             </p>
             <p className="mt-[18px] text-sm leading-[1.9] text-muted">
               <a
-                href="mailto:hello@atlasrms.example"
+                href="mailto:info@atlasrevhq.com"
                 className="font-medium text-navy"
               >
-                hello@atlasrms.example
+                info@atlasrevhq.com
               </a>
-              <br />
-              +234 800 000 0000
+              {/* <br />
+              +234 800 000 0000 */}
             </p>
           </div>
           {footerColumns.map((column) => (
